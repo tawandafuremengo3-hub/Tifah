@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIFAH Admin - ONLINE</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#0a0a0a;color:white;}
+header{background:#000;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4af37;}
+header b{color:#d4af37;font-size:22px;}
+header a{color:white;text-decoration:none;margin:0 8px;font-weight:bold;font-size:14px;}
+.section{padding:25px 20px;max-width:600px;margin:auto;}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:5px;border:1px solid #333;background:#222;color:white;box-sizing:border-box;}
+.btn{background:#d4af37;color:black;padding:14px;border:none;border-radius:30px;font-weight:bold;width:100%;font-size:16px;cursor:pointer;}
+.btn2{background:#25D366;color:white;padding:14px;border:none;border-radius:30px;font-weight:bold;width:100%;font-size:16px;cursor:pointer;margin-top:10px;}
+.codebox{background:#111;border:1px solid #d4af37;padding:15px;border-radius:8px;margin-top:15px;white-space:pre-wrap;font-size:12px;color:#00ff88;word-break:break-all;}
+.preview{background:#111;border:2px solid #00c853;padding:20px;border-radius:10px;margin-top:15px;}
+</style>
+</head>
+<body>
+
+<script>
+let pass = prompt("Enter Admin Password:");
+if(pass !== "TIFAH123"){
+  alert("Wrong password!");
+  window.location.href = "index.html";
+}
+</script>
+
+<header><b>TIFAH ADMIN - ONLINE</b><nav><a href="index.html">Home</a><a href="signals.html">Signals</a><a href="payment.html">Pay VIP</a></nav></header>
+
+<div class="section">
+<h1>Create New Signal</h1>
+<p style="color:#d4af37;">Step 1: Fill below<br>Step 2: Click GENERATE<br>Step 3: Copy code<br>Step 4: Paste into signals.html<br>Step 5: Upload folder to Netlify again</p>
+
+<label>Pair - e.g. XAU/USD</label>
+<input id="pair" placeholder="XAU/USD" value="XAU/USD">
+<label>Type</label>
+<select id="type"><option>BUY</option><option>SELL</option></select>
+<label>Entry Price</label>
+<input id="entry" placeholder="2650.00">
+<label>Take Profit</label>
+<input id="tp" placeholder="2675.00">
+<label>Stop Loss</label>
+<input id="sl" placeholder="2640.00">
+<label>Reason</label>
+<textarea id="reason" placeholder="Gold bounced off support, bullish...">Gold bounced off support, bullish on H1.</textarea>
+
+<button class="btn" onclick="generate()">GENERATE SIGNAL CODE →</button>
+
+<div id="output" style="display:none;">
+<h2>Your Code - Copy This:</h2>
+<div class="codebox" id="code"></div>
+<button class="btn2" onclick="copyCode()">COPY CODE</button>
+<h2>Preview - How it will look:</h2>
+<div id="preview"></div>
+<p style="color:#888;font-size:13px;margin-top:15px;">Now: 1. Open signals.html in Notepad<br>2. Find: &lt;!-- ===== START - EDIT SIGNALS HERE ===== --&gt;<br>3. Paste this code right under it<br>4. Save + Drag folder to Netlify Drop</p>
+</div>
+</div>
+
+<script>
+function generate(){
+let pair=document.getElementById('pair').value;
+let type=document.getElementById('type').value;
+let entry=document.getElementById('entry').value;
+let tp=document.getElementById('tp').value;
+let sl=document.getElementById('sl').value;
+let reason=document.getElementById('reason').value;
+if(!pair||!entry){alert('Fill Pair and Entry');return;}
+let color = type=='BUY' ? 'buy' : 'sell';
+let code = '<div class="live">\n<span class="badge">● LIVE NOW</span>\n<h2><span class="'+color+'">'+type+'</span> '+pair+'</h2>\n<p><b>Entry:</b> '+entry+'<br><b>Take Profit:</b> '+tp+'<br><b>Stop Loss:</b> '+sl+'<br><b>Reason:</b> '+reason+'</p>\n<p><b>Status:</b> Running ✅</p>\n</div>\n\n';
+document.getElementById('code').textContent = code;
+document.getElementById('preview').innerHTML = '<div style="border:2px solid #00c853;background:#111;padding:20px;border-radius:10px;"><span style="background:#00c853;color:white;padding:4px 10px;border-radius:20px;font-size:12px;">● LIVE NOW</span><h2><span style="color:'+(type=='BUY'?'#00c853':'#ff5252')+'">'+type+'</span> '+pair+'</h2><p><b>Entry:</b> '+entry+'<br><b>Take Profit:</b> '+tp+'<br><b>Stop Loss:</b> '+sl+'<br><b>Reason:</b> '+reason+'</p><p><b>Status:</b> Running ✅</p></div>';
+document.getElementById('output').style.display='block';
+}
+function copyCode(){
+let text=document.getElementById('code').textContent;
+navigator.clipboard.writeText(text).then(function(){alert('Copied! Now paste into signals.html');});
+}
+</script>
+</body>
+</html>
